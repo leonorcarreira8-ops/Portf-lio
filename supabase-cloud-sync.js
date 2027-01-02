@@ -16,6 +16,8 @@
     status.textContent="Online portfolio"; document.body.appendChild(status);
     const setStatus=s=>status.textContent=s;
     const edit=document.getElementById("editToggle");
+    const projectEditButton=document.getElementById("editProject");
+    if(projectEditButton) projectEditButton.hidden=true;
     if(edit) edit.addEventListener("click",async e=>{
       if(!isOwner){
         e.stopImmediatePropagation();
@@ -76,7 +78,7 @@
         if(error||data.user?.email?.toLowerCase()!==OWNER_EMAIL){
           await client.auth.signOut();panel.querySelector(".login-error").textContent=error?.message||"This account is not the portfolio administrator.";setStatus("Sign-in failed");return;
         }
-        isOwner=true;panel.remove();edit.click();setStatus("Editing · cloud save enabled");await saveSnapshot();
+        isOwner=true;if(projectEditButton)projectEditButton.hidden=false;panel.remove();edit.click();setStatus("Editing · cloud save enabled");await saveSnapshot();
       };
     }
     async function loadSnapshot(){
