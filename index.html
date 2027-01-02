@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leonor Carreira — Portfolio</title>
+<title>Leonor Carreira - THROUGH MY EYES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +68,7 @@
 @media(max-width:600px){.activity-edit{grid-template-columns:1fr}.activity-edit .wide{grid-column:auto}.floral-frame{max-width:310px}}
 </style></head>
 <body>
-<nav class="nav"><a class="brand" href="#home">Leonor Carreira<span style="color:var(--brown)">.</span></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#academic">Background</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#activities">Activities</a><a href="#contact">Contact</a></div></nav>
+<nav class="nav"><a class="brand" href="#home">Leonor Carreira - THROUGH MY EYES</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#academic">Background</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#activities">Activities</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="home"><div class="hero-inner"><h1>Leonor Carreira</h1><a class="btn" href="#about">Learn more <span>↘</span></a><label class="cover-trigger">Change cover photo<input id="coverUpload" type="file" accept="image/*"></label></div></header>
 <section class="section" id="about"><div class="section-head"><div><div class="kicker">01 / A little introduction</div><h2>About me</h2></div><p class="intro">A curious mind, an analytical approach and a constant desire to learn.</p></div><div class="about-grid"><div class="about-copy"><p>My name is <strong>Leonor Carreira</strong>, and I am a Bioinformatics student.</p><p>I consider myself an organized, focused, dedicated, curious, and creative person. I enjoy stepping out of my comfort zone, exploring new ideas, and embracing new challenges.</p><div class="objective"><span>My objective</span>To continue developing my skills and gaining new experiences, both personally and professionally.</div></div><div class="portrait-wrap floral-frame"><img class="portrait" id="portraitImage" src="assets/p2_img1.jpeg" alt="Portrait of Leonor Carreira"><label class="portrait-upload">＋ Upload your photo<input id="portraitUpload" type="file" accept="image/*"></label></div></div></section>
 <section class="section academic" id="academic"><div class="section-head"><div><div class="kicker">02 / Learning journey</div><h2>Academic background</h2></div><p class="intro">The foundations I am building and the direction I hope to explore next.</p></div><div class="timeline"><div class="edu"><time>2024 / 10<br>— Present</time><div><h3>Bachelor’s Degree in Bioinformatics</h3><p>Instituto Politécnico de Setúbal · Escola Superior de Tecnologia do Barreiro</p></div></div><div class="edu"><time>Future goal</time><div><h3>Master’s Degree</h3><p>Interested in pursuing Data Science or Business Intelligence.</p></div></div></div></section>
@@ -506,5 +506,14 @@ body.edit-mode .photo-controls{display:grid}
 })();
 </script>
 
+<style>
+/* Public visitors can view projects and evidence, but only the authenticated owner can edit them. */
+body:not(.admin-authenticated) .upload-label,
+body:not(.admin-authenticated) #editProject,
+body:not(.admin-authenticated) .activity-edit,
+body:not(.admin-authenticated) .file-chip button,
+body:not(.admin-authenticated) #coverUpload,
+body:not(.admin-authenticated) #portraitUpload { display:none !important; }
+</style>
 <script src="supabase-cloud-sync.js"></script>
 </body></html>
