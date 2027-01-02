@@ -237,7 +237,7 @@ body.edit-mode .portrait-upload,
 body.edit-mode .editor{display:grid!important}
 body.edit-mode .activity-card .uploads,body.edit-mode .project-card .uploads{display:flex!important}
 body.edit-mode .cover-trigger,body.edit-mode .portrait-upload{display:block!important}
-.edit-toggle{position:fixed;z-index:60;right:22px;bottom:22px;background:#fff9f6;color:#765957;border:1px solid #d6aab5;padding:12px 19px;box-shadow:0 6px 24px #68434a22;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.edit-toggle{display:none!important;position:fixed;z-index:60;right:22px;bottom:22px;background:#fff9f6;color:#765957;border:1px solid #d6aab5;padding:12px 19px;box-shadow:0 6px 24px #68434a22;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .edit-toggle:hover{background:#f4dfe4}
 .view-photos{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:12px 19px;border:1px solid #bd8796;background:#fff8f7;color:#805b68;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;min-width:145px}
 .view-photos:hover{background:#f3dfe4}
@@ -291,6 +291,8 @@ body.edit-mode .photo-controls{display:grid}
  function setEdit(on){document.body.classList.toggle('edit-mode',on);editButton.textContent=on?'Finish editing':'Edit portfolio';localStorage.setItem('lc-edit-mode',on?'1':'0');}
  setEdit(false);
  editButton.addEventListener('click',()=>setEdit(!document.body.classList.contains('edit-mode')));
+ // Admin access shortcut: Ctrl+Shift+E opens the existing authenticated admin login flow.
+ document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();editButton.click();}});
  function activityKey(card){return 'activity-photos-'+card.dataset.id;}
  function makeViewButton(card){
    if(card.querySelector('.view-photos'))return;
