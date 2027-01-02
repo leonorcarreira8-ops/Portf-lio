@@ -10,6 +10,12 @@ create table if not exists public.portfolio_content (
 
 alter table public.portfolio_content enable row level security;
 
+-- SQL privileges are separate from RLS policies; grant the roles the
+-- operations they need, while RLS continues to restrict writes to the owner.
+grant usage on schema public to anon, authenticated;
+grant select on public.portfolio_content to anon, authenticated;
+grant insert, update on public.portfolio_content to authenticated;
+
 drop policy if exists "Public can read portfolio content" on public.portfolio_content;
 create policy "Public can read portfolio content"
 on public.portfolio_content for select
