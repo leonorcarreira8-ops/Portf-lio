@@ -19,15 +19,7 @@
     if(edit) edit.addEventListener("click",async e=>{
       if(!isOwner){
         e.stopImmediatePropagation();
-        const email=prompt("Administrator email:"); if(!email)return;
-        const password=prompt("Supabase password:"); if(!password)return;
-        setStatus("Signing in…");
-        const {data,error}=await client.auth.signInWithPassword({email,password});
-        if(error||data.user?.email?.toLowerCase()!==OWNER_EMAIL){
-          await client.auth.signOut(); setStatus("Sign-in failed");
-          alert(error?.message||"This account is not the portfolio administrator."); return;
-        }
-        isOwner=true; edit.click(); setStatus("Editing · cloud save enabled"); await saveSnapshot();
+        showLogin();
       } else setStatus(document.body.classList.contains("edit-mode")?"Editing · cloud save enabled":"Online portfolio");
     },true);
     function localContent(){
@@ -70,6 +62,23 @@
         lastSnapshot=serialized;setStatus("Saved online ✓");
       }catch(err){setStatus("Cloud save error");console.error("Portfolio cloud save failed:",err);}
     }
+    function showLogin(){
+      if(document.getElementById("cloudLogin"))return;
+      const panel=document.createElement("form"); panel.id="cloudLogin";
+      panel.style.cssText="position:fixed;inset:0;z-index:200;background:#282923aa;display:grid;place-items:center;padding:20px";
+      panel.innerHTML='<div style="width:min(380px,100%);background:#fff9f6;color:#765957;padding:26px;border:1px solid #d6aab5"><h2 style="font:24px Georgia;margin:0 0 16px">Administrator login</h2><label style="display:block;font:12px Arial;margin:10px 0">Email<input name="email" type="email" required autocomplete="username" style="display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d6aab5"></label><label style="display:block;font:12px Arial;margin:10px 0">Password<input name="password" type="password" required autocomplete="current-password" style="display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d6aab5"></label><p class="login-error" style="color:#a34e5e;font:12px Arial"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button type="button" class="cancel" style="padding:10px 14px">Cancel</button><button type="submit" style="padding:10px 14px;background:#765957;color:white;border:0">Sign in</button></div></div>';
+      document.body.appendChild(panel);
+      panel.querySelector(".cancel").onclick=()=>panel.remove();
+      panel.onsubmit=async ev=>{
+        ev.preventDefault(); const email=panel.elements.email.value.trim(),password=panel.elements.password.value;
+        setStatus("Signing in…");
+        const {data,error}=await client.auth.signInWithPassword({email,password});
+        if(error||data.user?.email?.toLowerCase()!==OWNER_EMAIL){
+          await client.auth.signOut();panel.querySelector(".login-error").textContent=error?.message||"This account is not the portfolio administrator.";setStatus("Sign-in failed");return;
+        }
+        isOwner=true;panel.remove();edit.click();setStatus("Editing · cloud save enabled");await saveSnapshot();
+      };
+    }
     async function loadSnapshot(){
       const {data,error}=await client.from(TABLE).select("content,updated_at").eq("id",1).maybeSingle();
       if(error){setStatus("Could not load online content");console.error(error);return;}
@@ -88,6 +97,8 @@
         }
         try{await putUploads(media);}catch(e){console.warn("Could not restore uploaded files",e);}
         lastSnapshot=JSON.stringify(data.content);setStatus("Online version loaded");
+        const marker="lc-cloud-rendered-"+(data.updated_at||"initial");
+        if(!sessionStorage.getItem(marker)){sessionStorage.setItem(marker,"1");location.reload();}
       }finally{applyingRemote=false;}
     }
     client.auth.getSession().then(async ({data})=>{
