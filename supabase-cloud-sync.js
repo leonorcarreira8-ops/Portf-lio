@@ -78,7 +78,7 @@
         if(error||data.user?.email?.toLowerCase()!==OWNER_EMAIL){
           await client.auth.signOut();panel.querySelector(".login-error").textContent=error?.message||"This account is not the portfolio administrator.";setStatus("Sign-in failed");return;
         }
-        isOwner=true;if(projectEditButton)projectEditButton.hidden=false;panel.remove();edit.click();setStatus("Editing · cloud save enabled");await saveSnapshot();
+        isOwner=true;document.body.classList.add("admin-authenticated");if(projectEditButton)projectEditButton.hidden=false;panel.remove();edit.click();setStatus("Editing · cloud save enabled");await saveSnapshot();
       };
     }
     async function loadSnapshot(){
@@ -105,10 +105,11 @@
     }
     client.auth.getSession().then(async ({data})=>{
       const user=data.session?.user;isOwner=!!user&&user.email?.toLowerCase()===OWNER_EMAIL;
+      document.body.classList.toggle("admin-authenticated",isOwner);
       if(user&&!isOwner)await client.auth.signOut();
       await loadSnapshot();if(isOwner)setStatus("Administrator connected");
     });
-    client.auth.onAuthStateChange((_event,session)=>{isOwner=!!session?.user&&session.user.email?.toLowerCase()===OWNER_EMAIL;});
+    client.auth.onAuthStateChange((_event,session)=>{isOwner=!!session?.user&&session.user.email?.toLowerCase()===OWNER_EMAIL;document.body.classList.toggle("admin-authenticated",isOwner);if(projectEditButton)projectEditButton.hidden=!isOwner;});
     setInterval(saveSnapshot,3000);
     window.addEventListener("beforeunload",()=>{if(isOwner)saveSnapshot();});
   }
