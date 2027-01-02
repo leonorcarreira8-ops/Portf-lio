@@ -1,5 +1,5 @@
 -- Portfolio cloud storage setup for Supabase
--- 1) Replace YOUR_EMAIL@example.com below with the email used for Supabase Auth.
+-- 1) Replace leonorcarreira8@gmail.com below with the email used for Supabase Auth.
 -- 2) Run this script in Supabase Dashboard > SQL Editor > New query.
 
 create table if not exists public.portfolio_content (
@@ -20,14 +20,14 @@ drop policy if exists "Owner can insert portfolio content" on public.portfolio_c
 create policy "Owner can insert portfolio content"
 on public.portfolio_content for insert
 to authenticated
-with check ((auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com');
+with check ((auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com');
 
 drop policy if exists "Owner can update portfolio content" on public.portfolio_content;
 create policy "Owner can update portfolio content"
 on public.portfolio_content for update
 to authenticated
-using ((auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com')
-with check ((auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com');
+using ((auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com');
 
 insert into public.portfolio_content (id, content)
 values (1, '{}'::jsonb)
@@ -49,7 +49,7 @@ on storage.objects for insert
 to authenticated
 with check (
   bucket_id = 'portfolio-media'
-  and (auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com'
+  and (auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com'
 );
 
 drop policy if exists "Owner can update portfolio media" on storage.objects;
@@ -58,11 +58,11 @@ on storage.objects for update
 to authenticated
 using (
   bucket_id = 'portfolio-media'
-  and (auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com'
+  and (auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com'
 )
 with check (
   bucket_id = 'portfolio-media'
-  and (auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com'
+  and (auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com'
 );
 
 drop policy if exists "Owner can delete portfolio media" on storage.objects;
@@ -71,5 +71,5 @@ on storage.objects for delete
 to authenticated
 using (
   bucket_id = 'portfolio-media'
-  and (auth.jwt() ->> 'email') = 'YOUR_EMAIL@example.com'
+  and (auth.jwt() ->> 'email') = 'leonorcarreira8@gmail.com'
 );
